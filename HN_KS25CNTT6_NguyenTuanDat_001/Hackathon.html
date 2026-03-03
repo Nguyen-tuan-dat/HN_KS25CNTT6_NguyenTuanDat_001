@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý danh sách món ăn</title>
+</head>
+<body>
+    <script>
+        let dishList = [
+            { 
+                id: 1,
+                name: "Nem chua",
+                price: 5000,
+                type: "Món khai vị",
+            },
+            { 
+                id: 2,
+                name: "Cá hồi",
+                price: 720000,
+                type: "Món chính",
+            },
+            { 
+                id: 3,
+                name: "trừng dán",
+                price: 560000,
+                type: "Món chính",
+            },
+            { 
+                id: 4,
+                name: "nem chua",
+                price: 120000,
+                type: "Món tráng miệng",
+            },
+            { 
+                id: 5,
+                name: "Cá sấu nướng",
+                price: 1000000,
+                type: "Món khai vị",
+            },
+        ];
+        function isPositiveInteger(value) {
+            return Number.isInteger(value) && value > 0;
+        }
+        function isValidString(str) {
+            return str && str.trim() !== "";
+        }
+
+        let addDish = (dishList) => {
+            let id = +prompt("Nhập ID:");
+            if (!isPositiveInteger(id)) return alert("ID phải là số nguyên dương!");
+            if (dishList.some(s => s.id === id)) return alert("ID đã tồn tại!");
+
+            let name = prompt("Nhập tên món ăn:");
+            if (dishList.some(n => n.name === name)) return alert("Tên món đã có trong menu.!");
+            
+            let price = prompt("Nhập giá của món ăn: ");
+            let type = prompt("Loại món ăn (món khai vị', 'món chính', 'món tráng miệng):");
+            let newDish = {
+                id: id,
+                name: name,
+                price: price,
+                type: type,
+            };
+            dishList.push(newDish);
+            console.table(dishList);
+            console.log(`Đã thêm món ăn`);
+        };
+        
+        let deleteDish = (dishList) =>{
+            let name = prompt("Nhập tên món ăn cần xóa:").toLowerCase();
+            let index = dishList.findIndex(s => s.name.toLowerCase() === name);
+            if (index === -1) return alert("Tên món ăn không tồn tại!");
+
+            let choice = +prompt("1. Đồng ý\n2.Không đồng ý");
+            if (choice === 1) {
+                dishList.splice(index, 1);
+                alert("Đã xóa món ăn thành công!");
+            } else if (choice === 2) {
+                alert("món ăn không bị xóa khỏi menu");
+            } else {
+                alert("Không hợp lệ!!!");
+            }
+        };
+        function displayDish(dishList) {
+            console.log(dishList);
+        };
+        let filterByName = (seedList) => {
+            console.log("Tìm kiếm theo tên hoặc loại món");
+            let inputName = prompt("Nhập tên món cần tìm");
+            let searchDish = dishList.filter((el) => {
+                return el.name.toLowerCase().includes(inputName.toLowerCase());
+            });
+            let result = "";
+            searchDish.forEach((search) => {
+                result += `${search.name} \n`;    
+            });
+            return searchDish.length === 0 ? "Không tìm thấy" : result;
+        }
+        let updateDish = (dishList) => {
+            let name = prompt("Nhập tên món ăn cần cập nhật:").toLowerCase();
+            let dish = dishList.find((el) => el.name.toLowerCase() === name); // copy tên trong code thì mới ra 
+            if (!dish) return alert("Tên món ăn không tồn tại!");
+            dish.price = +prompt("Giá bán mới:");
+            dish.type = prompt("Loại món mới:");
+            alert("Cập nhật thành công!");
+        };
+        let sumDish = (dishList) =>{
+            let result = dishList.reduce((sum, el) => {
+                return sum + el.price;
+            },0);
+            console.log(`Tổng tiền của thực đơn hiện tại là : <${result}> VND.`);
+        };
+        let sortDishs = (dishList) => {
+            let choice = prompt("a. Tăng dần \nb. Giảm dần");
+            if (choice === "a") {
+                dishList.sort((a,b) => a.price - b.price);
+            } else if (choice === "b") {
+                dishList.sort((a,b) => b.price - a.price);
+            } else {
+                alert("Không hợp lệ!!!")
+            }
+            console.log(dishList);
+        };
+        let choice;
+        do {
+            choice = +prompt(`----- Menu lựa chọn -----
+                1. Thêm món ăn
+                2. Xóa món ăn
+                3. Hiển thị danh sách món ăn
+                4. Cập nhật thông tin món ăn
+                5. Tìm món ăn
+                6. Lọc món ăn theo loại
+                7. Tính tổng tiền cho menu
+                8. Sắp xếp món ăn theo giá
+                9. Tìm kiếm món ăn theo khoảng giá
+                0. Thoát!!! 
+            `); 
+            switch(choice){
+                case 1:
+                    console.log("Chức năng 1");
+                    addDish(dishList);
+                    break;
+                case 2:
+                    console.log("Chức năng 2");
+                    deleteDish(dishList);
+                    break;
+                case 3:
+                    console.log("Chức năng 3");
+                    displayDish(dishList);
+                    break;
+                case 4:
+                    console.log("Chức năng 4");
+                    updateDish(dishList);
+                    break;
+                case 5:
+                    console.log("Chức năng 5");
+                    console.log(filterDish(dishList));
+                    break;
+                case 6:
+                    console.log("Chức năng 6");
+                    
+                    break;
+                case 7:
+                    console.log("Chức năng 7");
+                    sumDish(dishList);
+                    break;
+                case 8:
+                    console.log("Chức năng 8");
+                    sortDishs(dishList);
+                    break;
+                case 9:
+                    console.log("Chức năng 9");
+                    
+                    break;
+                case 0:
+                    console.log("Thoát chương  trình!!!");
+                    break;
+                default:
+                    alert("Lựa chọn không hợp lệ!!!");
+                    break;
+            }
+        } while (choice !== 0);
+    </script>
+</body>
+</html>
